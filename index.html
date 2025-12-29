@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<link rel="icon" href="https://www.tennischannel.com/image/16/16/favicon.png?v=20251015091526" type="image/png">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Big T | Tennis Channel Podcast</title>
+    <meta name="description"
+        content="Tennis Channel insiders Brad Gilbert, Coco Vandeweghe, Andrea Petkovic, and Mark Petchey come together weekly on THE BIG T.">
+
+    <!-- Fonts: ITC Avant Garde Gothic Pro -->
+    <link rel="stylesheet" href="https://use.typekit.net/akn3zxw.css">
+
+    <style>
+        :root {
+            --color-bg: #050505;
+            --color-surface: #121212;
+            --color-surface-hover: #1a1a1a;
+            --color-primary: #d4e100;
+            /* Tennis Ball Yellow */
+            --color-accent: #00285e;
+            /* TC Blue */
+            --color-text-main: #ffffff;
+            --color-text-muted: #a0a0a0;
+
+            --font-display: "itc-avant-garde-gothic-pro", sans-serif;
+            --font-body: "itc-avant-garde-gothic-pro", sans-serif;
+
+            --spacing-unit: 8px;
+            --container-max: 1200px;
+            --header-height: 80px;
+        }
+
+        /* RESET & BASE */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--color-bg);
+            color: var(--color-text-main);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: color 0.3s ease;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        /* TYPOGRAPHY */
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: var(--font-display);
+            text-transform: uppercase;
+            line-height: 1.1;
+            letter-spacing: 0.5px;
+        }
+
+        .section-title {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 700;
+            margin-bottom: 3rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--color-primary);
+        }
+
+        .highlight {
+            color: var(--color-primary);
+        }
+
+        /* BUTTONS */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px 32px;
+            font-family: var(--font-display);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: 2px solid transparent;
+            /* default border */
+            border-radius: 0;
+            /* Sharp edges for sport feel */
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background: var(--color-primary);
+            color: #000;
+        }
+
+        .btn-primary:hover {
+            background: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(212, 225, 0, 0.3);
+        }
+
+        .btn-outline {
+            border-color: rgba(255, 255, 255, 0.3);
+            background: transparent;
+            color: #fff;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--color-primary);
+            color: var(--color-primary);
+            background: rgba(212, 225, 0, 0.05);
+        }
+
+        .btn-glass {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-glass:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* LAYOUT & SCROLL */
+        .container {
+            width: 100%;
+            max-width: var(--container-max);
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        section {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        /* NAV STICKY */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: var(--header-height);
+            z-index: 1000;
+            background: rgba(5, 5, 5, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+        }
+
+        .nav-logo {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: #fff;
+            letter-spacing: 1px;
+        }
+
+        .nav-logo span {
+            color: var(--color-primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .nav-links a:hover {
+            color: var(--color-primary);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            height: 100vh;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://i.postimg.cc/fW7Qy2BS/TBT-Landing-Page-About-BG-01.jpg');
+            background-size: cover;
+            background-position: center;
+            z-index: 1;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(0deg, var(--color-bg) 5%, rgba(0, 0, 0, 0.4) 100%);
+            z-index: 2;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            text-align: center;
+            max-width: 900px;
+            padding: 0 20px;
+            animation: fadeUp 1s ease-out forwards;
+        }
+
+        .hero-logo {
+            width: min(500px, 90vw);
+            margin: 0 auto 2rem;
+            filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.5));
+            animation: scaleIn 1.2s ease-out forwards;
+        }
+
+        .hero-tagline {
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            font-weight: 300;
+            margin-bottom: 3rem;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+            letter-spacing: 2px;
+            border-top: 1px solid rgba(255, 255, 255, 0.3);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+            display: inline-block;
+            padding: 10px 30px;
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* ABOUT SECTION */
+        .about-section {
+            background-color: var(--color-bg);
+            /* Grid background pattern */
+            background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            color: var(--color-text-muted);
+            margin-bottom: 1.5rem;
+            leading-trim: both;
+        }
+
+        .about-text strong {
+            color: #fff;
+            font-weight: 500;
+        }
+
+        .season-card {
+            background: var(--color-surface);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .season-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--color-primary);
+        }
+
+        .season-card h4 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+
+        .season-tag {
+            display: inline-block;
+            background: rgba(212, 225, 0, 0.15);
+            color: var(--color-primary);
+            padding: 6px 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-top: 20px;
+            letter-spacing: 1px;
+        }
+
+        /* INSIDERS HEADSHOTS */
+        .talent-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .talent-card {
+            position: relative;
+            height: 450px;
+            border-radius: 4px;
+            overflow: hidden;
+            background: #151515;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+            group: talent;
+        }
+
+        .talent-card:hover {
+            transform: translateY(-10px);
+            z-index: 10;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .talent-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+            opacity: 0.8;
+            filter: grayscale(80%);
+            /* Artistic choice: B&W default */
+        }
+
+        .talent-card:hover .talent-img {
+            transform: scale(1.05);
+            opacity: 1;
+            filter: grayscale(0%);
+            /* Color on hover */
+        }
+
+        .talent-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.95), transparent);
+            padding: 30px 20px;
+            transform: translateY(60px);
+            /* Hide description initially */
+            transition: transform 0.4s ease;
+        }
+
+        .talent-card:hover .talent-overlay {
+            transform: translateY(0);
+        }
+
+        .talent-name {
+            font-family: var(--font-display);
+            font-size: 1.8rem;
+            color: #fff;
+            margin-bottom: 5px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+        }
+
+        .talent-name span {
+            display: block;
+            font-size: 1.8rem;
+            color: #fff;
+            line-height: 0.9;
+        }
+
+        .talent-desc {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-top: 10px;
+            opacity: 0;
+            transition: opacity 0.4s ease 0.1s;
+        }
+
+        .talent-card:hover .talent-desc {
+            opacity: 1;
+        }
+
+        /* CONTENT HUB */
+        .hub-section {
+            background: #080808;
+            border-top: 1px solid #1a1a1a;
+        }
+
+        .hub-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 40px;
+        }
+
+        /* Spotify Embed Wrapper - no specific styles needed as iframe has width/height */
+        .spotify-wrapper {
+            width: 100%;
+        }
+
+        .widget-box {
+            background: var(--color-surface);
+            padding: 30px;
+            border: 1px solid #222;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .ep-badge {
+            font-size: 0.75rem;
+            background: var(--color-accent);
+            color: #fff;
+            padding: 4px 8px;
+            text-transform: uppercase;
+            align-self: flex-start;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .widget-title {
+            font-size: 2rem;
+            line-height: 1;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .widget-sub {
+            color: var(--color-text-muted);
+            margin-bottom: 25px;
+        }
+
+        /* NEWSLETTER */
+        .newsletter-form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .newsletter-form input {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #fff;
+            padding: 12px;
+            font-family: inherit;
+        }
+
+        .newsletter-form input:focus {
+            outline: none;
+            border-color: var(--color-primary);
+        }
+
+        /* FOOTER */
+        .footer {
+            border-top: 1px solid #1a1a1a;
+            padding: 60px 0;
+            text-align: center;
+            background: #020202;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-links a {
+            color: var(--color-text-muted);
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            font-weight: 500;
+        }
+
+        .footer-links a:hover {
+            color: #fff;
+        }
+
+        .copyright {
+            color: #444;
+            font-size: 0.8rem;
+        }
+
+        /* ANIMATIONS */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* MOBILE */
+        @media (max-width: 900px) {
+
+            .about-grid,
+            .hub-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .navbar {
+                padding: 0 20px;
+            }
+
+            .nav-links {
+                display: none;
+                /* Simplification for single mobile file */
+            }
+
+            .talent-grid {
+                grid-template-columns: repeat(2, 1fr);
+                /* 2x2 on tablet */
+            }
+        }
+
+        @media (max-width: 600px) {
+            .talent-grid {
+                grid-template-columns: 1fr;
+                /* Stack on mobile */
+            }
+
+            .hero-actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAV REMOVED -->
+
+    <!-- HERO -->
+    <header class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+            <img src="https://i.postimg.cc/XJ4rFTZQ/Logo-(1).png" alt="The Big T Logo" class="hero-logo">
+            <div class="hero-tagline">Tennis Talk. Unfiltered. Weekly.</div>
+
+            <div class="hero-actions">
+                <a href="https://open.spotify.com/show/5xkp7cTYti3mPnrqZRCawT" target="_blank" class="btn btn-primary">
+                    Listen on Spotify
+                </a>
+                <a href="#" class="btn btn-glass">
+                    Apple Podcasts
+                </a>
+                <a href="https://www.youtube.com/tennischannel" target="_blank" class="btn btn-glass">
+                    Watch on YouTube
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="about-section">
+        <div class="container about-grid">
+            <div class="about-text">
+                <h2 class="section-title">The <span class="highlight">Greenroom</span></h2>
+                <p>
+                    <strong>Tennis Channel insiders</strong> Brad Gilbert, Coco Vandeweghe, Andrea Petkovic, and Mark
+                    Petchey come together weekly on THE BIG T to guide fans through the biggest storylines, sharpest
+                    debates, and competitive chaos shaping the global tennis landscape.
+                </p>
+                <p>
+                    This is tennis talk from the inside. With 60+ years of combined experience, pulling up a chair here
+                    means getting unfiltered insight you won't find anywhere else.
+                </p>
+
+                <!-- Season Card Integrated here for flow -->
+                <div class="season-card" style="margin-top: 40px;">
+                    <h4>Coming Up This Season</h4>
+                    <p style="font-size: 0.95rem; color: #ccc;">
+                        We dive deep into the 'SINCARAZ' rivalry, celebrate Roger Federer's legacy, and break down the
+                        chaos of the WTA tour. From Melbourne to Indian Wells, we are on location.
+                    </p>
+                    <div class="season-tag">New Episodes Every Wednesday</div>
+                </div>
+            </div>
+
+            <!-- Visual Element or Empty Grid Area - Kept clean for 'Greenroom' vibe or maybe a subtle graphic could go here. For now, layout prioritizes text impact on left. -->
+            <div style="display: flex; justify-content: center; align-items: center;">
+                <!-- Decorative huge "T" background or similar could be added with CSS pseudo elements, keeping it clean for now. -->
+            </div>
+        </div>
+    </section>
+
+    <!-- TALENT SECTION -->
+    <section id="talent">
+        <div class="container">
+            <h2 class="section-title">The <span class="highlight">Insiders</span></h2>
+
+            <div class="talent-grid">
+                <!-- BRAD -->
+                <div class="talent-card">
+                    <img src="https://i.postimg.cc/N0LQr659/brad.png" alt="Brad Gilbert" class="talent-img">
+                    <div class="talent-overlay">
+                        <div class="talent-name">Brad<br><span>Gilbert</span></div>
+                        <div class="talent-desc">
+                            Former World No. 4 & 20-time ATP titleholder. Coached Agassi, Roddick, and Coco Gauff.
+                            Unmatched energy and instincts.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- COCO -->
+                <div class="talent-card">
+                    <img src="https://i.postimg.cc/QMVjWQH8/coco.png" alt="Coco Vandeweghe" class="talent-img">
+                    <div class="talent-overlay">
+                        <div class="talent-name">Coco<br><span>Vandeweghe</span></div>
+                        <div class="talent-desc">
+                            Former US Open Doubles Champ & 15-year veteran. Bold, fearless opinions shaped by a
+                            champion's competitive edge.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ANDREA -->
+                <div class="talent-card">
+                    <img src="https://i.postimg.cc/PqNd8WPd/andrea.png" alt="Andrea Petkovic" class="talent-img">
+                    <div class="talent-overlay">
+                        <div class="talent-name">Andrea<br><span>Petkovic</span></div>
+                        <div class="talent-desc">
+                            Former World No. 9. One of the sport's most thoughtful voices, known for nuanced analysis
+                            and expert storytelling.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MARK -->
+                <div class="talent-card">
+                    <img src="https://i.postimg.cc/253CBQVL/mark.png" alt="Mark Petchey" class="talent-img">
+                    <div class="talent-overlay">
+                        <div class="talent-name">Mark<br><span>Petchey</span></div>
+                        <div class="talent-desc">
+                            Revered tennis intellect. Worked with Andy Murray & Emma Raducanu. He guides you through the
+                            technical chaos.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HUB SECTION -->
+    <section id="watch" class="hub-section">
+        <div class="container hub-grid">
+            <!-- VIDEO -->
+            <div>
+                <h3 style="margin-bottom: 25px; color:#fff;">Latest Episode</h3>
+                <div class="spotify-wrapper">
+                    <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/show/5xkp7cTYti3mPnrqZRCawT?utm_source=generator" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+                </div>
+            </div>
+
+            <!-- WIDGET -->
+            <div class="widget-box">
+                <div>
+                    <span class="ep-badge">Up Next &middot; Jan 7</span>
+                    <h3 class="widget-title">The Big T Premiere</h3>
+                    <p class="widget-sub">Start your season with the insiders.</p>
+
+                    <a href="https://open.spotify.com/show/5xkp7cTYti3mPnrqZRCawT" class="btn btn-outline"
+                        style="width: 100%; margin-bottom: 30px;">Follow Show</a>
+                </div>
+
+                <div style="border-top: 1px solid #333; padding-top: 25px;">
+                    <h4 style="font-size: 0.9rem; margin-bottom: 15px; color: #fff;">Join the Newsletter</h4>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Email address">
+                        <button type="button" class="btn btn-primary" style="padding: 12px;">Sign Up</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-links">
+                <a href="#">Spotify</a>
+                <a href="#">Apple Podcasts</a>
+                <a href="#">YouTube</a>
+                <a href="#">Tennis Channel App</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>
